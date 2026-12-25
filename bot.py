@@ -85,7 +85,7 @@ DEADLINES = [
 ]
 
 def send_telegram(text):
-        url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage"
+    url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage"
     data = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
         "text": text,
