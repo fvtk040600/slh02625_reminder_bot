@@ -1,0 +1,21 @@
+name: Проверка сроков лицензии
+
+on:
+  schedule:
+    # Запуск каждый день в 04:00 UTC (это 09:00 утра по времени ЯНАО / Екатеринбурга)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Загрузка кода
+        uses: actions/checkout@v4
+
+      - name: Запуск проверки дат
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          FORCE_REPORT: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 bot.py
