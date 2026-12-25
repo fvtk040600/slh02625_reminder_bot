@@ -4,8 +4,8 @@ import urllib.request
 import urllib.parse
 import json
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-CHAT_ID = os.environ["CHAT_ID"]
+BOT_TOKEN = os.environ["BOT_TOKEN"].replace(" ", "").strip()
+CHAT_ID = os.environ["CHAT_ID"].replace(" ", "").strip()
 
 # За сколько дней до срока присылать напоминание
 REMIND_DAYS = [60, 30, 14, 7, 5, 3, 2, 1, 0]
